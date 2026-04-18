@@ -1,24 +1,53 @@
-🌐 Client IP Detection Application
+# 🌐 Client IP Detection System
 
-This repository contains a simple implementation to retrieve the real client IP address whenever a user accesses an application. It is useful for logging, security, analytics, and auditing purposes.
+This repository contains a simple implementation to fetch the **real client IP address** when a user accesses an application.
 
-🚀 Features
-Detects client’s real IP address
-Handles proxy scenarios (e.g., load balancers, reverse proxies)
-Supports extraction from headers like:
-X-Forwarded-For
-Remote IP
-Lightweight and easy to integrate into any application
-📌 Use Cases
-User activity tracking
-Security logging & auditing
-Geo-location services
-Preventing fraud or suspicious access
-⚙️ How It Works
+---
 
-When a client sends a request to the server, the application checks multiple sources to determine the real IP address:
+## 🚀 Features
 
-X-Forwarded-For Header (if behind proxy)
-Remote IP Address (direct connection)
+- Get **actual client IP address**
+- Works with **proxies & load balancers**
+- Supports:
+  - `X-Forwarded-For`
+  - `Remote IP`
+- Easy to integrate
 
-The system ensures that even if the application is behind a proxy or load balancer, the correct client IP is captured.
+---
+
+## 📌 Use Cases
+
+- User tracking  
+- Security logging  
+- Fraud detection  
+- Analytics  
+
+---
+
+## ⚙️ How It Works
+
+Application client ka IP detect karne ke liye multiple sources check karti hai:
+
+1. `X-Forwarded-For` header (proxy cases)
+2. `RemoteIpAddress` (direct request)
+
+---
+
+## 💻 Sample Code (ASP.NET Core)
+
+```csharp
+public string GetClientIp(HttpContext context)
+{
+    var ipAddress = context.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+
+    if (string.IsNullOrEmpty(ipAddress))
+    {
+        ipAddress = context.Connection.RemoteIpAddress?.ToString();
+    }
+    else
+    {
+        ipAddress = ipAddress.Split(',').First().Trim();
+    }
+
+    return ipAddress;
+}
